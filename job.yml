@@ -1,0 +1,19 @@
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: love-job
+  namespace: nginx
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      name: love-job-pod
+      labels:
+        app: love-task
+    spec:
+      containers:
+        - name: love-container
+          image: busybox:latest
+          command: ["sh", "-c", "echo Hello Friend! && sleep 10"]
+      restartPolicy: Never
